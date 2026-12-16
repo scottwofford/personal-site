@@ -6,7 +6,7 @@ All notable changes to scottwofford.com. Plans for larger changes live in [`plan
 
 ## 2026-12-16 — Writing Resources: add "(I Think Whilst) Writing With AI"
 
-- **Writing Resources (EN + ES)**: new link in the Resources list to [(I Think Whilst) Writing With AI](https://www.chrismdp.com/writing-with-ai/), the closest public description found of Scott's own process (PRLINK)
+- **Writing Resources (EN + ES)**: new link in the Resources list to [(I Think Whilst) Writing With AI](https://www.chrismdp.com/writing-with-ai/), the closest public description found of Scott's own process ([PR](https://github.com/scottwofford/personal-site/pull/38))
 
 ## 2026-11-06 — Retrospective Template links the copyable Google Doc
 
