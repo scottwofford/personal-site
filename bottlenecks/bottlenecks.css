@@ -1,0 +1,126 @@
+/* Shared by the pages under /bottlenecks/: contents nav, expandable sections, diagrams and stat callouts.
+   Colors come from styles.css (#1a1a1a page, #252525 panel, #333 rule,
+   #bbb body, #6b9fff link) plus one constraint red. */
+:root { --panel: #222; --line: #333; --line2: #444; --flow: #6b9fff; --crit: #e66767; --critbg: #2e2121; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[id] { scroll-margin-top: 1.25rem; }
+
+/* ---- Contents nav ----
+   Phones and tablets: a compact "Contents" disclosure above the page.
+   Desktop (>= 1000px): a sticky left column; the page keeps its reading width. */
+.toc { margin: 0 0 1.25rem; }
+.toc > details { border: 1px solid var(--line); border-radius: 4px; padding: 0.5rem 0.75rem; }
+.toc > details > summary { color: #bbb; font-size: 0.95rem; }
+.toc ol { list-style: none; margin: 0.5rem 0 0.25rem; padding: 0; }
+.toc ol ol { margin: 0.15rem 0 0.4rem 0.9rem; }
+.toc li { margin: 0; }
+.toc a { display: block; color: #888; text-decoration: none; padding: 0.2rem 0 0.2rem 0.6rem; border-left: 2px solid transparent; font-size: 0.95rem; }
+.toc ol ol a { font-size: 0.85rem; color: #777; }
+.toc a:hover { color: #fff; }
+.toc a.active { color: #fff; border-left-color: var(--flow); }
+.toc a.in-section { color: #ccc; }
+
+@media (min-width: 1000px) {
+  body:not(.landing) { max-width: 1160px; display: grid; grid-template-columns: 200px minmax(0, 836px); column-gap: 3rem; justify-content: center; }
+  .toc { grid-column: 1; grid-row: 1; margin: 0; }
+  .toc > details { position: sticky; top: 2rem; border: none; padding: 0; max-height: calc(100vh - 4rem); overflow-y: auto; }
+  .toc > details > summary { display: none; }
+  .toc .toc-head { color: #666; font-size: 0.85rem; margin-bottom: 0.25rem; padding-left: 0.6rem; }
+  main { grid-column: 2; grid-row: 1; min-width: 0; }
+}
+@media (max-width: 999px) { .toc .toc-head { display: none; } }
+
+/* ---- Expandable subsections ---- */
+details.sub { border-top: 1px solid var(--line); }
+details.sub:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "\25B8"; display: inline-block; width: 1.1em; color: #666; }
+details[open] > summary::before { content: "\25BE"; }
+details.sub > summary { color: #e5e5e5; font-size: 1.1rem; font-weight: 600; padding: 0.7rem 0; }
+details.sub > summary:hover, .toc > details > summary:hover { color: #fff; }
+details.sub > summary:hover::before { color: var(--flow); }
+details.sub > .body { padding: 0 0 1rem; }
+details#data { margin-top: 2rem; border-bottom: 1px solid var(--line); }
+summary .hint { color: #666; font-weight: 400; font-size: 0.85rem; }
+
+.problem { border-left: 2px solid var(--crit); padding: 0.1rem 0 0.1rem 1rem; margin: 0.75rem 0 0.75rem; }
+.problem p { color: #e5e5e5; margin-bottom: 0.6rem; }
+.problem p:last-child { margin-bottom: 0; }
+h2 + .problem + .src { margin: -0.25rem 0 0.75rem; }
+.lead { color: #e5e5e5; font-size: 1.1rem; line-height: 1.45; margin: 0.75rem 0 1rem; }
+.tldr { margin: 0 0 0.5rem 1.75rem; }
+.tldr li { padding-left: 0.35rem; margin-bottom: 0.6rem; }
+.tldr li::marker { color: #888; }
+.c { color: var(--crit); }
+
+figure.toc-img { margin: 0.25rem 0 0.5rem; }
+figure.toc-img > a { display: block; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #fff; }
+figure.toc-img img { display: block; width: 100%; height: auto; }
+figure.toc-img > a:hover { border-color: var(--flow); }
+figcaption { color: #888; font-size: 0.85rem; margin-top: 0.4rem; font-style: italic; }
+
+/* Flow diagram: boxes joined by labelled connectors.
+   Desktop is a horizontal row; phones stack it vertically. */
+.diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem 1rem 1rem; margin: 0.25rem 0 0.5rem; }
+.diagram-title { color: #888; font-size: 0.85rem; margin-bottom: 1rem; }
+.flow { display: flex; align-items: stretch; }
+.node { flex: 1 1 0; min-width: 0; border: 1px solid var(--line2); border-radius: 4px; padding: 0.6rem 0.65rem; background: #1a1a1a; color: #e5e5e5; font-size: 0.95rem; line-height: 1.3; display: flex; flex-direction: column; justify-content: center; }
+.node small { display: block; color: #888; font-size: 0.8rem; margin-top: 0.3rem; }
+.node.crit { border: 2px solid var(--crit); background: var(--critbg); }
+.node .tag { color: var(--crit); font-size: 0.8rem; font-weight: 600; margin-bottom: 0.25rem; }
+.node.stock { border-width: 2px; border-color: #888; }
+.node.cloud { border-style: dashed; color: #bbb; }
+.node.out { border-color: var(--flow); }
+.link { flex: 0 0 3.25rem; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--flow); font-size: 1.1rem; }
+.link.wide { flex-basis: 9rem; padding: 0 0.4rem; }
+.link .lbl { font-size: 0.8rem; color: #bbb; text-align: center; line-height: 1.25; margin-bottom: 0.2rem; }
+.link .lbl.c { color: var(--crit); font-weight: 600; }
+.link .arrow::before { content: "\2192"; }
+.returns { color: #888; font-size: 0.85rem; margin-top: 0.75rem; padding-top: 0.6rem; border-top: 1px dashed var(--line2); }
+.returns span { color: var(--flow); }
+.leak { color: #888; font-size: 0.8rem; margin-top: 0.35rem; }
+
+/* Small reinforcing docs loop */
+.rloop { display: flex; gap: 0.9rem; align-items: center; margin-top: 0.9rem; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 4px; }
+.rloop .r { flex: 0 0 2.4rem; height: 2.4rem; border-radius: 50%; border: 2px solid #888; color: #fff; font-weight: 600; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; }
+.rloop p { margin: 0; font-size: 0.9rem; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.8rem; color: #888; margin: 0.25rem 0 0.25rem; }
+.sw { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; vertical-align: -1px; margin-right: 0.35rem; border: 1px solid var(--line2); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.25rem 0 1rem; }
+.stat { border-top: 2px solid var(--crit); padding-top: 0.5rem; }
+.stat .v { font-size: 1.9rem; font-weight: 600; color: #fff; line-height: 1.1; }
+.stat .l { font-size: 0.9rem; color: #bbb; margin-top: 0.25rem; }
+
+blockquote .quote-attr { display: block; font-style: normal; margin-top: 0.4rem; }
+
+.src { font-size: 0.85rem; color: #888; }
+.src code { overflow-wrap: anywhere; }
+
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--flow); outline-offset: 2px; }
+
+.foot { color: #666; font-size: 0.85rem; margin-top: 2rem; }
+
+.stats.two { grid-template-columns: repeat(2, 1fr); }
+a.c { color: var(--crit); }
+
+@media (max-width: 760px) {
+  .flow { flex-direction: column; }
+  .node { flex: none; }
+  .link, .link.wide { flex: none; flex-direction: row; justify-content: flex-start; gap: 0.5rem; padding: 0.35rem 0 0.35rem 1rem; }
+  .link .arrow::before { content: "\2193"; }
+  .link .lbl { text-align: left; margin: 0; order: 2; }
+  .stats, .stats.two { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+/* ---- Landing page: one panel per problem ---- */
+.cards { display: grid; gap: 1rem; margin: 1rem 0 0.5rem; }
+.card { display: block; border: 1px solid var(--line2); border-left: 2px solid var(--crit); border-radius: 4px; padding: 0.9rem 1rem; background: var(--panel); text-decoration: none; }
+.card:hover { border-color: var(--flow); }
+.card h2 { margin: 0 0 0.4rem; color: #fff; }
+.card p { margin: 0 0 0.5rem; color: #bbb; }
+.card .go { color: var(--flow); font-size: 0.95rem; margin: 0; }
+h3.con { margin: 1.5rem 0 0.4rem; color: #e5e5e5; }

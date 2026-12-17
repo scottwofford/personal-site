@@ -4,9 +4,11 @@ All notable changes to scottwofford.com. Plans for larger changes live in [`plan
 
 ---
 
-## 2026-12-17 — Bottlenecks: December numbers and a correction on review
+## 2026-12-17 — Bottlenecks: landing page, one page per topic, and a correction on review
 
-- **bottlenecks**: numbers refreshed through Dec 17, with October recounted the same way; corrects the October "55% had no human review" headline (nearly all of those were maintainers merging their own PRs); new sections on what reviewers ask for and where feedback shows up; new ideas under "What would loosen it" (agree on the design first, review out loud, ask users)
+- **bottlenecks/**: now a short landing page linking to [Control Tower](https://scottwofford.com/bottlenecks/control-tower.html) and [Third-party evaluations of AI labs](https://scottwofford.com/bottlenecks/third-party-evaluations.html) (was "Problem 2: Auditors"). Old section links and `talent.html` redirect to the new pages. Shared styles and script moved to `bottlenecks.css` and `bottlenecks.js`.
+- **control-tower.html**: organized by constraint (human review, user feedback), each with its evidence and what would loosen it; numbers refreshed through Dec 17, with October recounted the same way; corrects the October "55% had no human review" headline.
+- **third-party-evaluations.html**: content moved as is, with "auditor" changed to "evaluator" in the problem statement.
 
 ## 2026-12-17 — Seattle AI Safety Slack growth chart updated
 
