@@ -4,6 +4,10 @@ All notable changes to scottwofford.com. Plans for larger changes live in [`plan
 
 ---
 
+## 2026-12-17 — Bottlenecks: December numbers and a correction on review
+
+- **bottlenecks**: numbers refreshed through Dec 17, with October recounted the same way; corrects the October "55% had no human review" headline (nearly all of those were maintainers merging their own PRs); new sections on what reviewers ask for and where feedback shows up; new ideas under "What would loosen it" (agree on the design first, review out loud, ask users)
+
 ## 2026-12-17 — Seattle AI Safety Slack growth chart updated
 
 - **seattleaisafetygrowth**: data through Dec 17, 2026 (126 members, up from 48 on Oct 11); the six-week chart now covers everything since September; method note updated (107 recorded join dates, 19 estimated)

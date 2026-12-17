@@ -139,6 +139,8 @@
             <li><a href="#ct-theory">Theory of change</a></li>
             <li><a href="#ct-loop">The loop</a></li>
             <li><a href="#ct-numbers">Numbers</a></li>
+            <li><a href="#ct-reviews">What reviewers ask for</a></li>
+            <li><a href="#ct-feedback">Where feedback shows up</a></li>
             <li><a href="#ct-loosen">What would loosen it</a></li>
           </ol>
         </li>
@@ -218,11 +220,34 @@
     <summary>Numbers</summary>
     <div class="body">
       <div class="stats">
-        <div class="stat"><div class="v">55%</div><div class="l">of 362 merges had no human review</div></div>
-        <div class="stat"><div class="v">18.6 h</div><div class="l">median wait for first human review</div></div>
-        <div class="stat"><div class="v">6</div><div class="l">issues filed by humans in 30 days</div></div>
+        <div class="stat"><div class="v">16 h</div><div class="l">median wait for first human review (20 h in October)</div></div>
+        <div class="stat"><div class="v">1 in 4</div><div class="l">reviewed PRs waited 57 hours or more</div></div>
+        <div class="stat"><div class="v">1</div><div class="l">issue filed by a human in 30 days (6 in October)</div></div>
       </div>
+      <p><strong>Correction:</strong> in October I led with "55% of merges had no human review." That overstated the queue. Nearly all of those were maintainers merging their own PRs: 194 of 203 then, and 243 of 246 in the last 30 days. Those PRs weren't waiting for anyone. The constraint is the wait on the PRs that do get reviewed.</p>
       <p>"People get upset because using CT is painful," for example each migration from v5 to v6 to v7.</p>
+    </div>
+  </details>
+
+  <details class="sub" id="ct-reviews" open>
+    <summary>What reviewers ask for</summary>
+    <div class="body">
+      <p>In 20 of the most discussed PRs since November 1, reviewers pushed back for these reasons. A PR can have more than one.</p>
+      <ul>
+        <li><strong>The design wasn't agreed before the code was written:</strong> 14 of 20.</li>
+        <li><strong>The reviewer found a bug by running it:</strong> 10 of 20.</li>
+        <li><strong>More code, options or docs than the change needs:</strong> 8 of 20.</li>
+        <li><strong>The reviewer couldn't tell why a change was there:</strong> 5 of 20.</li>
+      </ul>
+      <p>So a lot of review time goes to a conversation that could have happened before the PR.</p>
+    </div>
+  </details>
+
+  <details class="sub" id="ct-feedback" open>
+    <summary>Where feedback shows up</summary>
+    <div class="body">
+      <p>Counting GitHub issues misses most of it. Since July 1, users started 27 threads in the project's chat channel with questions, requests or bug reports, and 26 got at least one reply.</p>
+      <p>It mostly runs one way. In the same period Control Tower shipped 18 stable releases, and 3 were announced in that channel. I found no post asking users how they use a specific feature before changing it.</p>
     </div>
   </details>
 
@@ -231,7 +256,10 @@
     <div class="body">
       <ul>
         <li><strong>Review capacity:</strong> more people who can review PRs that end up merged. Faster bots don't help; human review is the wait.</li>
-        <li><strong>User feedback:</strong> docs good enough that a new researcher finishes a first eval run alone, then reports what broke.</li>
+        <li><strong>Agree on the design first:</strong> a short note on the approach before writing the code, so review isn't where the design gets decided.</li>
+        <li><strong>Review out loud:</strong> a reviewer records their screen on a PR they haven't seen and says what they're thinking, so the rest of us learn to prepare PRs that are easier to review.</li>
+        <li><strong>Docs:</strong> good enough that a new researcher finishes a first eval run alone, then reports what broke.</li>
+        <li><strong>Ask users:</strong> treat the chat channel as more than a mailbox that only receives mail. Post regular release notes, and ask one specific question when the answer would change what gets built or fixed.</li>
         <li><strong>The loop:</strong> improving any one link (better docs, or protected review time) turns the vicious cycle into a virtuous one.</li>
       </ul>
     </div>
@@ -290,22 +318,22 @@
     <summary>Data and sources</summary>
     <div class="body">
       <div class="table-wrap"><table>
-        <tr><th>Stage</th><th>Measure</th><th>Value</th></tr>
-        <tr><td>PR opened</td><td>PRs created 2026-09-21 to 2026-10-21</td><td>535 (54 still open, 32 drafts)</td></tr>
-        <tr><td>Human review (constraint 1)</td><td>PRs with a review from a human other than the author</td><td>186</td></tr>
-        <tr><td>Human review</td><td>Median hours, opened to first human review</td><td>18.6 (75th percentile 56)</td></tr>
-        <tr><td>Merged</td><td>Merged PRs; with no human review</td><td>362; 200</td></tr>
-        <tr><td>Merged</td><td>Median hours, opened to merged</td><td>6.1</td></tr>
-        <tr><td>Release</td><td>Merged per week (Sep 21, 28, Oct 5, 12, partial 19)</td><td>77, 71, 87, 94, 33</td></tr>
-        <tr><td>Feedback (constraint 2)</td><td>Issues filed by humans (github-actions excluded)</td><td>6 from 4 people</td></tr>
-        <tr><td>Docs &amp; setup</td><td>Of those, docs gaps (judged from titles)</td><td>2</td></tr>
-        <tr><td>Trustworthy result</td><td>Outside users completing a first eval run</td><td>to measure</td></tr>
+        <tr><th>Stage</th><th>Measure</th><th>Sep 21 to Oct 21</th><th>Nov 17 to Dec 17</th></tr>
+        <tr><td>PR opened</td><td>PRs created</td><td>542</td><td>490</td></tr>
+        <tr><td>Human review (constraint 1)</td><td>PRs with a review from a human other than the author</td><td>207</td><td>121</td></tr>
+        <tr><td>Human review</td><td>Median hours, opened to first human review (75th percentile)</td><td>19.6 (70)</td><td>16.2 (57)</td></tr>
+        <tr><td>Merged</td><td>Merged PRs; with no human review</td><td>390; 203 (52%)</td><td>357; 246 (69%)</td></tr>
+        <tr><td>Merged</td><td>Of those with no human review, merged by their own author</td><td>194</td><td>243</td></tr>
+        <tr><td>Merged</td><td>Median hours, opened to merged</td><td>8.0</td><td>3.2</td></tr>
+        <tr><td>Feedback (constraint 2)</td><td>Issues filed by humans (github-actions excluded)</td><td>6 from 4 people</td><td>1 from 1 person</td></tr>
+        <tr><td>Trustworthy result</td><td>Outside users completing a first eval run</td><td>to measure</td><td>to measure</td></tr>
       </table></div>
-      <p class="src">Data as of 2026-10-21, last 30 days, public Control Tower GitHub. Source: <code>gh pr list -R linuxarena/control-tower --state all --search "created:&gt;=2026-09-21"</code> and <code>gh issue list</code>. Bots (cursor, claude, copilot) counted separately. Constraint 1 is the view of a Control Tower engineer, relayed by Scott.</p>
+      <p class="src">Data as of 2026-12-17, public Control Tower GitHub. Both periods were counted the same way on that date, so October differs a little from what I first published (reviews and merges kept arriving after October 21). Source: <code>gh pr list -R linuxarena/control-tower --state all --search "created:2026-11-17..2026-12-17"</code> and <code>gh issue list</code>. Reviews by bots and by the PR's own author don't count. Review that happens in chat or on a call isn't visible here.</p>
+      <p class="src">Reviewer reasons: Claude read the comments on the 19 PRs with the most human back-and-forth since November 1, plus one more, and sorted them, so the counts are approximate. Chat threads: posts by people who aren't on the Control Tower development team, from July 1 to December 17 that ask, request or report something; a reply means at least one message in the thread. Joins, announcements and event logistics don't count. Constraint 1 is the view of a Control Tower engineer, relayed by Scott.</p>
     </div>
   </details>
 
-  <p class="foot">Working draft, Oct 21, 2026.</p>
+  <p class="foot">Working draft, Dec 17, 2026. First published Oct 21, 2026.</p>
   </main>
 
   <script>
