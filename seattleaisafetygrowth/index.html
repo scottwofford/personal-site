@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="How the Seattle AI Safety Slack grew from February 2025 to October 2026.">
+<meta name="description" content="How the Seattle AI Safety Slack grew from February 2025 to December 2026.">
 <title>Seattle AI Safety Slack Growth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one narrow reading column; headline number, full-history chart, six-week zoom, member table. */
+/* Layout: one narrow reading column; headline number, full-history chart, zoom since September, member table. */
 :root {
   --bg: #fbfbfa;
   --surface: #ffffff;
@@ -91,17 +91,17 @@ a { color: var(--series); }
 <div class="wrap">
   <div class="back"><a href="/">← scottwofford.com</a></div>
   <header>
-    <div class="eyebrow">seattleaisafety.slack.com · as of Oct 11, 2026</div>
+    <div class="eyebrow">seattleaisafety.slack.com · as of Dec 17, 2026</div>
     <h1>Seattle AI Safety Slack members over time</h1>
-    <p class="lede">The workspace grew slowly for 18 months after it started in February 2025, then more than quadrupled between September 1 and October 11, 2026.</p>
+    <p class="lede">The workspace grew slowly for 18 months after it started in February 2025, then went from 11 to 126 members between September 1 and December 17, 2026.</p>
   </header>
 
   <p class="join">Based in or near Seattle and working on AI safety? <a href="https://luthien.cc/slack/">Join the Slack</a>.</p>
 
   <div class="stats">
-    <div class="stat"><b>48</b><span>members today (people, not bots)</span></div>
+    <div class="stat"><b>126</b><span>members today (people, not bots)</span></div>
     <div class="stat"><b>11</b><span>joined Feb 2025 – Aug 2026</span></div>
-    <div class="stat"><b>37</b><span>joined since Sep 1, 2026</span></div>
+    <div class="stat"><b>115</b><span>joined since Sep 1, 2026</span></div>
   </div>
 
   <section class="chart">
@@ -111,8 +111,8 @@ a { color: var(--series); }
   </section>
 
   <section class="chart">
-    <h2>Last six weeks</h2>
-    <p>Sep 1 – Oct 11, 2026 · each dot is a day with at least one join</p>
+    <h2>Since September</h2>
+    <p>Sep 1 – Dec 17, 2026 · each dot is a day with at least one join</p>
     <div class="plot" id="zoom"></div>
     <div class="key">
       <span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" class="dot-obs"/></svg>all joins that day seen in Slack</span>
@@ -121,7 +121,7 @@ a { color: var(--series); }
   </section>
 
   <div class="method">
-    <p><strong>How the dates were found.</strong> 31 of the 48 members have a "has joined the channel" event in #general or #random (auto-joined on signup), or in #intros or #events for people who joined after mid-September. The other 17 have no visible join event, so their join dates are estimated from their Slack user IDs, which Slack hands out in time order: each one is placed between the nearest known dates. Estimates are probably within a few days. Dates are in UTC.</p>
+    <p><strong>How the dates were found.</strong> 107 of the 126 members have a recorded join: either a Slack "has joined the channel" event, or, since mid-September, the join event received by the workspace's welcome bot. The other 19 joined while the bot was offline or before it started, so their dates are estimated from their Slack user IDs, which Slack hands out in roughly time order. Each one is placed between the nearest known dates. Estimates are probably within a few days. People who have since left are not counted. Dates are in UTC.</p>
     <p>The two marked events come from Slack messages: the invite was shared with Seattle-based SPAR fellows on Sep 13, and the #intros channel started on Sep 15.</p>
   </div>
 
@@ -132,7 +132,7 @@ a { color: var(--series); }
 </div>
 
 <script>
-const MEMBERS = [{"t": "2025-02-24", "how": "observed"}, {"t": "2025-02-24", "how": "observed"}, {"t": "2025-02-26", "how": "observed"}, {"t": "2025-03-17", "how": "observed"}, {"t": "2025-05-16", "how": "observed"}, {"t": "2025-10-14", "how": "observed"}, {"t": "2026-02-27", "how": "observed"}, {"t": "2026-03-01", "how": "observed"}, {"t": "2026-03-04", "how": "observed"}, {"t": "2026-03-30", "how": "observed"}, {"t": "2026-03-30", "how": "observed"}, {"t": "2026-09-01", "how": "observed"}, {"t": "2026-09-02", "how": "observed"}, {"t": "2026-09-04", "how": "observed"}, {"t": "2026-09-07", "how": "observed"}, {"t": "2026-09-08", "how": "observed"}, {"t": "2026-09-09", "how": "observed"}, {"t": "2026-09-10", "how": "observed"}, {"t": "2026-09-13", "how": "observed"}, {"t": "2026-09-13", "how": "observed"}, {"t": "2026-09-13", "how": "estimated"}, {"t": "2026-09-15", "how": "observed"}, {"t": "2026-09-15", "how": "observed"}, {"t": "2026-09-15", "how": "estimated"}, {"t": "2026-09-15", "how": "estimated"}, {"t": "2026-09-16", "how": "estimated"}, {"t": "2026-09-16", "how": "estimated"}, {"t": "2026-09-19", "how": "observed"}, {"t": "2026-09-23", "how": "estimated"}, {"t": "2026-09-23", "how": "estimated"}, {"t": "2026-09-24", "how": "estimated"}, {"t": "2026-09-26", "how": "estimated"}, {"t": "2026-09-26", "how": "estimated"}, {"t": "2026-09-26", "how": "estimated"}, {"t": "2026-09-29", "how": "observed"}, {"t": "2026-09-30", "how": "estimated"}, {"t": "2026-10-01", "how": "estimated"}, {"t": "2026-10-04", "how": "estimated"}, {"t": "2026-10-05", "how": "estimated"}, {"t": "2026-10-08", "how": "observed"}, {"t": "2026-10-08", "how": "observed"}, {"t": "2026-10-08", "how": "observed"}, {"t": "2026-10-08", "how": "estimated"}, {"t": "2026-10-08", "how": "estimated"}, {"t": "2026-10-09", "how": "observed"}, {"t": "2026-10-09", "how": "observed"}, {"t": "2026-10-09", "how": "estimated"}, {"t": "2026-10-11", "how": "observed"}];
+const MEMBERS = [{"t": "2025-02-24", "how": "observed"}, {"t": "2025-02-24", "how": "observed"}, {"t": "2025-02-26", "how": "observed"}, {"t": "2025-03-17", "how": "observed"}, {"t": "2025-05-16", "how": "observed"}, {"t": "2025-10-14", "how": "observed"}, {"t": "2026-02-27", "how": "observed"}, {"t": "2026-03-01", "how": "observed"}, {"t": "2026-03-04", "how": "observed"}, {"t": "2026-03-30", "how": "observed"}, {"t": "2026-03-30", "how": "observed"}, {"t": "2026-09-01", "how": "observed"}, {"t": "2026-09-02", "how": "observed"}, {"t": "2026-09-04", "how": "observed"}, {"t": "2026-09-07", "how": "observed"}, {"t": "2026-09-08", "how": "observed"}, {"t": "2026-09-09", "how": "observed"}, {"t": "2026-09-10", "how": "observed"}, {"t": "2026-09-13", "how": "observed"}, {"t": "2026-09-13", "how": "observed"}, {"t": "2026-09-13", "how": "estimated"}, {"t": "2026-09-15", "how": "observed"}, {"t": "2026-09-15", "how": "observed"}, {"t": "2026-09-15", "how": "estimated"}, {"t": "2026-09-15", "how": "estimated"}, {"t": "2026-09-16", "how": "observed"}, {"t": "2026-09-16", "how": "estimated"}, {"t": "2026-09-16", "how": "observed"}, {"t": "2026-09-21", "how": "observed"}, {"t": "2026-09-22", "how": "observed"}, {"t": "2026-09-22", "how": "observed"}, {"t": "2026-09-24", "how": "observed"}, {"t": "2026-09-24", "how": "observed"}, {"t": "2026-09-24", "how": "observed"}, {"t": "2026-09-26", "how": "estimated"}, {"t": "2026-09-29", "how": "observed"}, {"t": "2026-09-29", "how": "observed"}, {"t": "2026-10-02", "how": "observed"}, {"t": "2026-10-05", "how": "observed"}, {"t": "2026-10-06", "how": "observed"}, {"t": "2026-10-08", "how": "observed"}, {"t": "2026-10-08", "how": "observed"}, {"t": "2026-10-08", "how": "observed"}, {"t": "2026-10-09", "how": "observed"}, {"t": "2026-10-09", "how": "observed"}, {"t": "2026-10-10", "how": "observed"}, {"t": "2026-10-11", "how": "observed"}, {"t": "2026-10-11", "how": "observed"}, {"t": "2026-10-13", "how": "observed"}, {"t": "2026-10-13", "how": "observed"}, {"t": "2026-10-13", "how": "observed"}, {"t": "2026-10-13", "how": "observed"}, {"t": "2026-10-13", "how": "observed"}, {"t": "2026-10-14", "how": "observed"}, {"t": "2026-10-17", "how": "observed"}, {"t": "2026-10-18", "how": "observed"}, {"t": "2026-10-20", "how": "observed"}, {"t": "2026-10-20", "how": "observed"}, {"t": "2026-10-21", "how": "observed"}, {"t": "2026-10-21", "how": "estimated"}, {"t": "2026-10-21", "how": "estimated"}, {"t": "2026-10-21", "how": "observed"}, {"t": "2026-10-21", "how": "observed"}, {"t": "2026-10-22", "how": "observed"}, {"t": "2026-10-22", "how": "observed"}, {"t": "2026-10-22", "how": "observed"}, {"t": "2026-10-22", "how": "estimated"}, {"t": "2026-10-22", "how": "observed"}, {"t": "2026-10-23", "how": "observed"}, {"t": "2026-10-23", "how": "observed"}, {"t": "2026-10-24", "how": "estimated"}, {"t": "2026-10-26", "how": "observed"}, {"t": "2026-10-26", "how": "estimated"}, {"t": "2026-10-28", "how": "observed"}, {"t": "2026-10-28", "how": "observed"}, {"t": "2026-10-28", "how": "estimated"}, {"t": "2026-10-28", "how": "estimated"}, {"t": "2026-10-28", "how": "estimated"}, {"t": "2026-10-28", "how": "estimated"}, {"t": "2026-10-28", "how": "observed"}, {"t": "2026-10-29", "how": "observed"}, {"t": "2026-10-29", "how": "observed"}, {"t": "2026-10-29", "how": "observed"}, {"t": "2026-10-29", "how": "estimated"}, {"t": "2026-10-29", "how": "observed"}, {"t": "2026-10-29", "how": "observed"}, {"t": "2026-11-02", "how": "observed"}, {"t": "2026-11-02", "how": "observed"}, {"t": "2026-11-03", "how": "observed"}, {"t": "2026-11-04", "how": "observed"}, {"t": "2026-11-05", "how": "estimated"}, {"t": "2026-11-06", "how": "observed"}, {"t": "2026-11-09", "how": "observed"}, {"t": "2026-11-10", "how": "observed"}, {"t": "2026-11-12", "how": "observed"}, {"t": "2026-11-14", "how": "observed"}, {"t": "2026-11-15", "how": "observed"}, {"t": "2026-11-15", "how": "observed"}, {"t": "2026-11-17", "how": "observed"}, {"t": "2026-11-20", "how": "observed"}, {"t": "2026-11-21", "how": "estimated"}, {"t": "2026-11-23", "how": "observed"}, {"t": "2026-11-25", "how": "observed"}, {"t": "2026-11-26", "how": "observed"}, {"t": "2026-11-26", "how": "observed"}, {"t": "2026-11-29", "how": "observed"}, {"t": "2026-11-29", "how": "observed"}, {"t": "2026-12-01", "how": "observed"}, {"t": "2026-12-01", "how": "estimated"}, {"t": "2026-12-01", "how": "observed"}, {"t": "2026-12-02", "how": "observed"}, {"t": "2026-12-02", "how": "observed"}, {"t": "2026-12-03", "how": "estimated"}, {"t": "2026-12-04", "how": "observed"}, {"t": "2026-12-08", "how": "observed"}, {"t": "2026-12-08", "how": "observed"}, {"t": "2026-12-09", "how": "observed"}, {"t": "2026-12-09", "how": "observed"}, {"t": "2026-12-09", "how": "observed"}, {"t": "2026-12-11", "how": "observed"}, {"t": "2026-12-11", "how": "observed"}, {"t": "2026-12-12", "how": "observed"}, {"t": "2026-12-14", "how": "observed"}, {"t": "2026-12-14", "how": "observed"}, {"t": "2026-12-15", "how": "observed"}, {"t": "2026-12-17", "how": "observed"}];
 
 // Group joins by day: one point per day with the running total after that day.
 const DAY = 86400000;
@@ -150,15 +150,15 @@ const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
 
 function drawChart(host, { start, end, ticks, tickFmt, dots, events, yMax, startTotal }) {
-  const W = Math.max(300, host.clientWidth || 800), narrow = W < 560, H = narrow ? 240 : 300, m = { l: 30, r: 34, t: 16, b: 28 };
+  const W = Math.max(300, host.clientWidth || 800), narrow = W < 560, H = narrow ? 240 : 300, m = { l: 34, r: 40, t: 16, b: 28 };
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
   const x = t => m.l + (t - start) / (end - start) * iw;
   const y = v => m.t + ih - v / yMax * ih;
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": host.dataset.label || "Member count over time" }, host);
 
-  // Horizontal gridlines every 10 members.
+  // Horizontal gridlines every 20 members.
   const ax = el("g", { class: "axis" }, svg);
-  for (let v = 0; v <= yMax; v += 10) {
+  for (let v = 0; v <= yMax; v += 20) {
     el("line", { class: v === 0 ? "baseline" : "gridline", x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, ax);
     el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, ax).textContent = v;
   }
@@ -216,17 +216,17 @@ function drawChart(host, { start, end, ticks, tickFmt, dots, events, yMax, start
 }
 
 const monthTicks = [];
-for (let y = 2025, mo = 2; y < 2026 || mo <= 10; mo += 2) { if (mo > 12) { mo -= 12; y++; } monthTicks.push(Date.UTC(y, mo - 1, 1)); }
+for (let y = 2025, mo = 2; y < 2026 || mo <= 12; mo += 2) { if (mo > 12) { mo -= 12; y++; } monthTicks.push(Date.UTC(y, mo - 1, 1)); }
 function drawAll() {
   for (const id of ["full", "zoom"]) document.getElementById(id).replaceChildren();
 drawChart(document.getElementById("full"), {
-  start: Date.UTC(2025, 1, 15), end: Date.UTC(2026, 9, 14), yMax: 50, startTotal: 0,
+  start: Date.UTC(2025, 1, 15), end: Date.UTC(2026, 11, 20), yMax: 140, startTotal: 0,
   ticks: monthTicks.filter(t => t >= Date.UTC(2025, 1, 15)),
   tickFmt: t => fmt(t, { month: "short" }) + (new Date(t).getUTCMonth() === 1 ?" ’" + String(new Date(t).getUTCFullYear()).slice(2) : ""),
 });
 drawChart(document.getElementById("zoom"), {
-  start: Date.UTC(2026, 8, 1), end: Date.UTC(2026, 9, 12), yMax: 50, startTotal: 11, dots: true,
-  ticks: [Date.UTC(2026,8,1), Date.UTC(2026,8,8), Date.UTC(2026,8,15), Date.UTC(2026,8,22), Date.UTC(2026,8,29), Date.UTC(2026,9,6)],
+  start: Date.UTC(2026, 8, 1), end: Date.UTC(2026, 11, 18), yMax: 140, startTotal: 11, dots: true,
+  ticks: [Date.UTC(2026,8,1), Date.UTC(2026,8,15), Date.UTC(2026,9,1), Date.UTC(2026,9,15), Date.UTC(2026,10,1), Date.UTC(2026,10,15), Date.UTC(2026,11,1), Date.UTC(2026,11,15)],
   tickFmt: t => fmt(t, { month: "short", day: "numeric" }),
   events: [
     { t: Date.UTC(2026, 8, 13), label: "Sep 13 · invite shared with SPAR fellows", short: "SPAR invite", row: 0 },

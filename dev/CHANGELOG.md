@@ -4,6 +4,10 @@ All notable changes to scottwofford.com. Plans for larger changes live in [`plan
 
 ---
 
+## 2026-12-17 — Seattle AI Safety Slack growth chart updated
+
+- **seattleaisafetygrowth**: data through Dec 17, 2026 (126 members, up from 48 on Oct 11); the six-week chart now covers everything since September; method note updated (107 recorded join dates, 19 estimated)
+
 ## 2026-11-06 — Retrospective Template links the copyable Google Doc
 
 - **Retrospective Template (EN + ES)**: "Make your own copy" link under the subtitle, pointing at the Google Doc's `/copy` URL so readers get their own editable copy without touching the original; Reference Links hint now reads "docs from project, sprint, launch, etc."
