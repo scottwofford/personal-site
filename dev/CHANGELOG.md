@@ -4,6 +4,10 @@ All notable changes to scottwofford.com. Plans for larger changes live in [`plan
 
 ---
 
+## 2026-12-17 — Bottlenecks moved to the Luthien site
+
+- **bottlenecks**: content and both theory-of-change images removed; the pages now live at [luthienresearch.org/bottlenecks](https://luthienresearch.org/bottlenecks/). `bottlenecks/` and `bottlenecks/talent.html` remain as redirect pages so old links, including links to sections, reach the right Luthien page ([#42](https://github.com/scottwofford/personal-site/pull/42))
+
 ## 2026-12-17 — Seattle AI Safety Slack growth chart updated
 
 - **seattleaisafetygrowth**: data through Dec 17, 2026 (126 members, up from 48 on Oct 11); the six-week chart now covers everything since September; method note updated (107 recorded join dates, 19 estimated)
