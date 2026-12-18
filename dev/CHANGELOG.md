@@ -4,6 +4,10 @@ All notable changes to scottwofford.com. Plans for larger changes live in [`plan
 
 ---
 
+## 2026-12-18 — Writing Process page
+
+- **writing**: new `/writing/writing-process.html`, the full writing process copied word for word from Scott's working doc, including the Dec 16 step for sorting open decisions before writing. One cut: a personality-type label. Linked from the Writing hub and the sitemap. Spanish twin not yet written.
+
 ## 2026-12-17 — Bottlenecks moved to the Luthien site
 
 - **bottlenecks**: content and both theory-of-change images removed; the pages now live at [luthienresearch.org/bottlenecks](https://luthienresearch.org/bottlenecks/). `bottlenecks/` and `bottlenecks/talent.html` remain as redirect pages so old links, including links to sections, reach the right Luthien page ([#42](https://github.com/scottwofford/personal-site/pull/42))
